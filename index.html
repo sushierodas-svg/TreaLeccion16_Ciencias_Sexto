@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Trabajo - Tipos de Energía | Colegio Escolaris</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+    tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            blue: '#244b5a',
+                            red: '#993921',
+                            lightblue: '#f0f8ff',
+                            white: '#ffffff',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f8ff; /* Azul claro Escolaris */
+            color: #244b5a;
+        }
+        .form-select, .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-select:focus, .form-input:focus, .form-textarea:focus {
+            border-color: #db6015; /* Naranja Escolaris */
+            box-shadow: 0 0 0 3px rgba(219, 96, 21, 0.1);
+        }
+        .correct { border-color: #10b981 !important; background-color: #ecfdf5; }
+        .incorrect { border-color: #ef4444 !important; background-color: #fef2f2; }
+    </style>
+</head>
+<body class="font-sans antialiased py-8 px-4 sm:px-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <!-- Encabezado -->
+        <header class="bg-escolaris-blue text-white p-6 sm:p-8 border-b-8 border-escolaris-orange">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold flex items-center gap-2">
+                        <span>⚡</span> Tipos de Energía
+                    </h1>
+                    <p class="text-escolaris-yellow font-medium mt-1">Colegio Escolaris • Ciencias Naturales • 6° Primaria</p>
+                </div>
+                <div class="text-right w-full sm:w-auto">
+                    <p class="text-sm opacity-80">Lección 16</p>
+                    <p class="font-bold">Hoja de Trabajo de Evaluación</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Formulario del Estudiante -->
+        <div class="p-6 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row gap-4">
+            <div class="flex-1">
+                <label for="student-name" class="block text-sm font-bold text-escolaris-blue mb-1">Nombre del Estudiante:</label>
+                <input type="text" id="student-name" class="form-input bg-white" placeholder="Escribe tu nombre completo...">
+            </div>
+            <div class="w-full sm:w-48">
+                <label for="date" class="block text-sm font-bold text-escolaris-blue mb-1">Fecha:</label>
+                <input type="date" id="date" class="form-input bg-white">
+            </div>
+        </div>
+
+        <!-- Contenido de la Tarea -->
+        <main class="p-6 sm:p-8 space-y-10">
+            <p class="text-gray-600 bg-escolaris-yellow/20 p-4 rounded-xl border border-escolaris-yellow border-dashed">
+                <strong>Instrucciones:</strong> Lee atentamente cada sección y responde basándote en lo que aprendimos en nuestra guía interactiva sobre los tipos de energía. Al finalizar, haz clic en "Calificar mi tarea".
+            </p>
+
+            <!-- PUNTO 1 -->
+            <section>
+                <h2 class="text-2xl font-bold text-escolaris-red mb-4 flex items-center gap-2">
+                    <span class="bg-escolaris-red text-white w-8 h-8 rounded-full flex items-center justify-center text-lg">1</span>
+                    Relaciona los conceptos
+                </h2>
+                <p class="mb-4 text-gray-700">Selecciona el tipo de energía que corresponde a cada definición.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex-1 font-medium">Es la energía del movimiento. Cualquier objeto que se desplaza la posee.</div>
+                        <select id="q1-a" class="form-select sm:w-48 bg-white">
+                            <option value="">-- Elige --</option>
+                            <option value="luminosa">Luminosa</option>
+                            <option value="cinetica">Cinética</option>
+                            <option value="potencial">Potencial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex-1 font-medium">Es la energía almacenada, lista para usarse, como una liga estirada.</div>
+                        <select id="q1-b" class="form-select sm:w-48 bg-white">
+                            <option value="">-- Elige --</option>
+                            <option value="potencial">Potencial</option>
+                            <option value="termica">Térmica</option>
+                            <option value="electrica">Eléctrica</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex-1 font-medium">Energía en forma de calor, como el fuego o una estufa.</div>
+                        <select id="q1-c" class="form-select sm:w-48 bg-white">
+                            <option value="">-- Elige --</option>
+                            <option value="sonora">Sonora</option>
+                            <option value="cinetica">Cinética</option>
+                            <option value="termica">Térmica</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PUNTO 2 -->
+            <section>
+                <h2 class="text-2xl font-bold text-escolaris-orange mb-4 flex items-center gap-2">
+                    <span class="bg-escolaris-orange text-white w-8 h-8 rounded-full flex items-center justify-center text-lg">2</span>
+                    Identifica en la vida diaria
+                </h2>
+                <p class="mb-4 text-gray-700">¿Qué tipo principal de energía observas en estas situaciones?</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border-2 border-gray-200 rounded-xl p-4 text-center">
+                        <div class="text-4xl mb-2">📻</div>
+                        <p class="font-medium mb-3">Una radio encendida con música fuerte</p>
+                        <select id="q2-a" class="form-select bg-gray-50">
+                            <option value="">-- Selecciona --</option>
+                            <option value="termica">Térmica</option>
+                            <option value="sonora">Sonora</option>
+                            <option value="potencial">Potencial</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 rounded-xl p-4 text-center">
+                        <div class="text-4xl mb-2">💡</div>
+                        <p class="font-medium mb-3">Un bombillo encendido en la habitación</p>
+                        <select id="q2-b" class="form-select bg-gray-50">
+                            <option value="">-- Selecciona --</option>
+                            <option value="luminosa">Luminosa</option>
+                            <option value="cinetica">Cinética</option>
+                            <option value="sonora">Sonora</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 rounded-xl p-4 text-center">
+                        <div class="text-4xl mb-2">🔌</div>
+                        <p class="font-medium mb-3">Un cargador conectado a la toma de corriente</p>
+                        <select id="q2-c" class="form-select bg-gray-50">
+                            <option value="">-- Selecciona --</option>
+                            <option value="potencial">Potencial</option>
+                            <option value="termica">Térmica</option>
+                            <option value="electrica">Eléctrica</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PUNTO 3 -->
+            <section>
+                <h2 class="text-2xl font-bold text-escolaris-yellow mb-4 flex items-center gap-2">
+                    <span class="bg-escolaris-yellow text-white w-8 h-8 rounded-full flex items-center justify-center text-lg">3</span>
+                    Verdadero o Falso
+                </h2>
+                <p class="mb-4 text-gray-700">Lee cuidadosamente y marca la opción correcta.</p>
+
+                <div class="space-y-4" id="q3-container">
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex justify-between items-center" id="q3-a-box">
+                        <span class="font-medium">1. La energía se puede crear de la nada y se puede destruir por completo.</span>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="q3-a" value="V"> V</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="q3-a" value="F"> F</label>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex justify-between items-center" id="q3-b-box">
+                        <span class="font-medium">2. El Sol es una de las principales fuentes de energía luminosa y térmica para la Tierra.</span>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="q3-b" value="V"> V</label>
+                            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="q3-b" value="F"> F</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PUNTO 4 -->
+            <section>
+                <h2 class="text-2xl font-bold text-escolaris-blue mb-4 flex items-center gap-2">
+                    <span class="bg-escolaris-blue text-white w-8 h-8 rounded-full flex items-center justify-center text-lg">4</span>
+                    Reflexión en tu entorno
+                </h2>
+                <div class="bg-escolaris-lightblue p-6 rounded-xl border border-escolaris-blue/20">
+                    <p class="mb-3 font-medium">Recuerda el ejemplo de la bicicleta en la colina. Piensa en un ejemplo <strong>en tu casa o escuela</strong> donde veas cómo la <strong class="text-escolaris-red">Energía Potencial</strong> (guardada) se transforma en <strong class="text-escolaris-yellow">Energía Cinética</strong> (movimiento).</p>
+                    <textarea class="form-textarea h-24" placeholder="Escribe tu ejemplo aquí... (Ej: Cuando un libro está en la repisa y de repente cae...)"></textarea>
+                    <p class="text-xs text-gray-500 mt-2 italic">* Esta pregunta requiere revisión de tu maestro(a).</p>
+                </div>
+            </section>
+
+            <!-- Botón de Envío y Resultados -->
+        <div class="border-t border-gray-200 pt-8 flex flex-col items-center">
+            <button id="btn-calificar" onclick="calificarHoja()" class="bg-escolaris-orange hover:bg-escolaris-blue text-white text-xl font-bold py-4 px-10 rounded-full shadow-lg transition-all transform hover:-translate-y-1">
+                Calificar mi Tarea 📝
+            </button>
+            
+            <div id="resultado" class="hidden mt-6 w-full max-w-md p-6 rounded-2xl text-center shadow-inner">
+                <h3 class="text-2xl font-bold mb-2" id="res-titulo">¡Evaluación Completada!</h3>
+                <p class="text-lg text-gray-700 mb-4">Tu punteo automático (Puntos 1 al 3):</p>
+                <div class="text-5xl font-extrabold mb-2" id="res-punteo">0/8</div>
+                <p class="text-sm font-medium" id="res-mensaje"></p>
+                <p class="text-xs text-gray-500 mt-4 border-t border-gray-300/50 pt-4 mb-4">Descarga tu hoja calificada como imagen para enviarla a tu maestro(a).</p>
+                
+                <!-- Nuevo botón de descarga PNG -->
+                <button id="btn-descargar" onclick="descargarPNG()" class="bg-escolaris-blue hover:bg-escolaris-orange text-white text-sm font-bold py-3 px-6 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 mx-auto">
+                    <span>📸</span> Descargar como PNG
+                </button>
+            </div>
+        </div>
+
+    </main>
+    </div>
+
+    <script>
+        function calificarHoja() {
+            let correctas = 0;
+            const total = 8; // 3 del punto 1 + 3 del punto 2 + 2 del punto 3
+            
+            // Validar nombre (opcional pero recomendado)
+            if(document.getElementById('student-name').value.trim() === '') {
+                alert('¡Por favor, no olvides escribir tu nombre antes de calificar!');
+                return;
+            }
+
+            // Respuestas correctas
+            const respuestas = {
+                'q1-a': 'cinetica',
+                'q1-b': 'potencial',
+                'q1-c': 'termica',
+                'q2-a': 'sonora',
+                'q2-b': 'luminosa',
+                'q2-c': 'electrica'
+            };
+
+            // Calificar Selects (Punto 1 y 2)
+            for (const [id, correcta] of Object.entries(respuestas)) {
+                const elemento = document.getElementById(id);
+                elemento.classList.remove('correct', 'incorrect');
+                
+                if (elemento.value === correcta) {
+                    elemento.classList.add('correct');
+                    correctas++;
+                } else if (elemento.value !== '') {
+                    elemento.classList.add('incorrect');
+                }
+            }
+
+            // Calificar Verdadero/Falso (Punto 3)
+            const q3a = document.querySelector('input[name="q3-a"]:checked');
+            const q3b = document.querySelector('input[name="q3-b"]:checked');
+            
+            const box3a = document.getElementById('q3-a-box');
+            const box3b = document.getElementById('q3-b-box');
+            box3a.classList.remove('correct', 'incorrect');
+            box3b.classList.remove('correct', 'incorrect');
+
+            if(q3a) {
+                if(q3a.value === 'F') { box3a.classList.add('correct'); correctas++; }
+                else { box3a.classList.add('incorrect'); }
+            }
+
+            if(q3b) {
+                if(q3b.value === 'V') { box3b.classList.add('correct'); correctas++; }
+                else { box3b.classList.add('incorrect'); }
+            }
+
+            // Mostrar Resultado
+            const resDiv = document.getElementById('resultado');
+            const resTitulo = document.getElementById('res-titulo');
+            const resPunteo = document.getElementById('res-punteo');
+            const resMensaje = document.getElementById('res-mensaje');
+
+            resDiv.classList.remove('hidden', 'bg-green-100', 'bg-yellow-100', 'bg-red-100', 'text-green-800', 'text-yellow-800', 'text-red-800');
+
+            resPunteo.innerText = `${correctas}/${total}`;
+
+            if(correctas === total) {
+            resDiv.classList.add('bg-green-100', 'text-green-800');
+            resTitulo.innerText = '¡Perfecto! 🌟';
+            resMensaje.innerText = 'Excelente trabajo. Has comprendido muy bien los conceptos de energía.';
+        } else if (correctas >= total * 0.6) {
+            resDiv.classList.add('bg-yellow-100', 'text-yellow-800');
+            resTitulo.innerText = '¡Buen intento! 👍';
+            resMensaje.innerText = 'Tienes la mayoría correctas. Revisa los cuadros marcados en rojo para aprender de tus errores.';
+        } else {
+            resDiv.classList.add('bg-red-100', 'text-red-800');
+            resTitulo.innerText = '¡Sigue practicando! 📚';
+            resMensaje.innerText = 'Te sugiero volver a repasar la lección interactiva. ¡Tú puedes!';
+        }
+    }
+
+    function descargarPNG() {
+        // Seleccionamos el contenedor principal de la hoja (la tarjeta blanca)
+        const contenedor = document.querySelector('.max-w-4xl');
+        const btnCalificar = document.getElementById('btn-calificar');
+        const btnDescargar = document.getElementById('btn-descargar');
+        
+        // Ocultamos temporalmente los botones para que la captura de pantalla se vea como un documento limpio
+        btnCalificar.style.display = 'none';
+        btnDescargar.style.display = 'none';
+
+        // Usamos html2canvas para generar la imagen
+        html2canvas(contenedor, {
+            scale: 2, // Aumenta la resolución para que el texto sea muy legible
+            backgroundColor: "#ffffff",
+        }).then(canvas => {
+            // Restauramos los botones para que el estudiante pueda seguir usándolos
+            btnCalificar.style.display = '';
+            btnDescargar.style.display = '';
+            
+            // Obtenemos el nombre del estudiante para personalizar el archivo
+            let nombreEstudiante = document.getElementById('student-name').value.trim() || 'Estudiante';
+            // Limpiamos el nombre para que no tenga caracteres raros en el archivo
+            nombreEstudiante = nombreEstudiante.replace(/[^a-zA-Z0-9]/g, '_');
+            
+            // Creamos un enlace invisible para forzar la descarga del PNG
+            const link = document.createElement('a');
+            link.download = `Evaluacion_Energia_${nombreEstudiante}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+</script>
+</body>
+</html>
